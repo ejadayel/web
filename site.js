@@ -248,6 +248,64 @@ document.querySelectorAll('.store-badge[data-store]').forEach((badge) => {
   });
 })();
 
+// Themes: each swatch shows the app's Today screen in that theme, as picking it
+// in the app's Settings does. Until someone picks one, it steps through them
+// while the tile is on screen; never with Reduce Motion on.
+(() => {
+  const tile = document.querySelector('[data-theme-demo]');
+  if (!tile) return;
+  const buttons = [...tile.querySelectorAll('[data-theme-pick]')];
+  const shots = [...tile.querySelectorAll('[data-theme-shot]')];
+  let index = buttons.findIndex((b) => b.getAttribute('aria-checked') === 'true');
+  let timer = null;
+
+  const show = (i, focus = false) => {
+    index = (i + buttons.length) % buttons.length;
+    const id = buttons[index].dataset.themePick;
+    buttons.forEach((b, n) => {
+      b.setAttribute('aria-checked', String(n === index));
+      b.tabIndex = n === index ? 0 : -1;
+    });
+    shots.forEach((img) => img.classList.toggle('is-on', img.dataset.themeShot === id));
+    tile.style.setProperty('--accent', buttons[index].dataset.tint);
+    if (focus) buttons[index].focus();
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+
+  buttons.forEach((button, n) => {
+    button.addEventListener('click', () => {
+      stop();
+      show(n);
+    });
+    // A radio group: the arrows move the choice, as in the app's own pickers.
+    button.addEventListener('keydown', (event) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      stop();
+      show(index + step, true);
+    });
+  });
+  show(index);
+
+  // Load the others once the tile is near, so the first cross-fade has a picture.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let touched = false;
+  tile.addEventListener('pointerdown', () => (touched = true));
+  tile.addEventListener('focusin', () => (touched = true));
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      shots.forEach((img) => (img.loading = 'eager'));
+      if (!still && !touched && !timer) timer = setInterval(() => show(index + 1), 2600);
+    } else {
+      stop();
+    }
+  }, { threshold: 0.4 }).observe(tile);
+})();
+
 // Topic picker. The native <select> stays in the form and keeps the value, so
 // the form submits, resets and preselects exactly as before (and works without
 // JS); this draws an icon menu over it. Icons are keyed by option value, and
