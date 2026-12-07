@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dailyring.ca/" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daily Ring", "operatingSystem": "iOS, iPadOS, watchOS, Android, Wear OS", "applicationCategory": "HealthApplication", "description": "A simple, free habit tracker for iPhone, iPad, Apple Watch, Android and Wear OS. Tap a habit to check it off, set the days that suit you, keep your streaks going with streak shields and see your progress.", "inLanguage": ["en", "fr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://dailyring.ca/", "image": "https://dailyring.ca/images/og.jpg"}
+      {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daily Ring", "operatingSystem": "iOS, iPadOS, watchOS, Android, Wear OS", "applicationCategory": "HealthApplication", "description": "A simple, free habit tracker for iPhone, iPad, Apple Watch, Android and Wear OS. Tap a habit to check it off, set the days that suit you, keep your streaks going with streak shields, celebrate milestones and see your progress in a weekly recap.", "inLanguage": ["en", "fr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://dailyring.ca/", "image": "https://dailyring.ca/images/og.jpg"}
     </script>
     <link rel="icon" href="icon.png" />
     <link rel="apple-touch-icon" href="icon.png" />
@@ -197,6 +197,54 @@
             </div>
           </div>
 
+          <div class="feature reveal" id="milestones" style="--accent: var(--c-orange)">
+            <div class="feature-art">
+              <img
+                class="shot"
+                src="images/milestone.jpg"
+                alt="Today in Dark Mode with a card celebrating a 100-day streak for Meditate, and a Share button"
+                width="720"
+                height="1276"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="icon-badge">🔥</span>
+              <h3>Celebrate every milestone</h3>
+              <p>
+                Seven days, thirty, a hundred: when a streak reaches a milestone, Daily Ring stops to mark it. Share it as a picture that grows from bronze to gold, and legendary at a year, as your streak does.
+              </p>
+              <ul class="ticks">
+                <li>A card for 7, 14, 21, 30, 50 and 100 days, and beyond</li>
+                <li>Share your streak as a picture, with a link to the app</li>
+                <li>Bronze at 30 days, silver at 50, gold at 100, legendary at 365</li>
+                <li>After a break, a fresh start instead of a row of zeros</li>
+              </ul>
+            </div>
+            <div class="tier-strip" role="group" aria-label="A shared streak at each tier">
+              <figure>
+                <img src="images/streaks/start.jpg" alt="A 21-day Stretch streak card, in the habit’s pink" width="480" height="600" loading="lazy" />
+                <figcaption><strong>21 days</strong>Your habit’s colour</figcaption>
+              </figure>
+              <figure>
+                <img src="images/streaks/bronze.jpg" alt="A 30-day Read 20 pages streak card with a bronze ring" width="480" height="600" loading="lazy" />
+                <figcaption><strong>30 days</strong>Bronze</figcaption>
+              </figure>
+              <figure>
+                <img src="images/streaks/silver.jpg" alt="A 50-day Morning walk streak card with a silver ring" width="480" height="600" loading="lazy" />
+                <figcaption><strong>50 days</strong>Silver</figcaption>
+              </figure>
+              <figure>
+                <img src="images/streaks/gold.jpg" alt="A 100-day Meditate streak card with a gold ring, laurels and a sunburst" width="480" height="600" loading="lazy" />
+                <figcaption><strong>100 days</strong>Gold</figcaption>
+              </figure>
+              <figure>
+                <img src="images/streaks/legend.jpg" alt="A 365-day Drink water streak card with an iridescent ring, laurels and sparkles" width="480" height="600" loading="lazy" />
+                <figcaption><strong>365 days</strong>Legendary</figcaption>
+              </figure>
+            </div>
+          </div>
+
           <div class="feature reveal" id="schedules" style="--accent: var(--c-green)">
             <div class="feature-art">
               <div
@@ -258,6 +306,32 @@
                 <li>Consistency score, perfect days and streaks</li>
                 <li>A month calendar for this month and the one before</li>
                 <li>3-, 7- and 21-day challenges to build momentum</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature reveal" id="recap" style="--accent: var(--c-green)">
+            <div class="feature-art">
+              <img
+                class="shot"
+                src="images/recap.jpg"
+                alt="Progress with the weekly recap: 94% consistency, the seven days, perfect days, shields earned, the best habit and one to focus on"
+                width="720"
+                height="1276"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="icon-badge">🗒️</span>
+              <h3>Your week, in review</h3>
+              <p>
+                Every Sunday evening, Progress sums up the week: how consistent you were, the days you nailed, what your shields saved, your best habit and the one to focus on next.
+              </p>
+              <ul class="ticks">
+                <li>A recap card on Progress, every week</li>
+                <li>A gentle note on Sunday at 6 pm, never on a break</li>
+                <li>Your best habit, and one to focus on</li>
+                <li>On your Apple Watch or Wear OS watch too</li>
               </ul>
             </div>
           </div>
@@ -385,6 +459,86 @@
           </div>
 
           <div class="plus-grid">
+
+            <article class="plus-tile reveal" style="--accent: var(--c-blue)">
+              <span class="plus-figure" aria-hidden="true">∞</span>
+              <h3>Unlimited habits</h3>
+              <p>
+                The free app holds up to 5. Plus takes the limit away, so you can track everything
+                you care about.
+              </p>
+            </article>
+
+            <article class="plus-tile plus-split span-2 reveal" id="health" style="--accent: var(--c-pink)">
+              <div class="plus-copy">
+                <span class="icon-badge" aria-hidden="true">❤️</span>
+                <h3>Ticks itself off</h3>
+                <p>
+                  Link a habit to Apple Health or Health Connect: steps, exercise, mindful minutes,
+                  sleep or water. Reach the goal and the habit checks itself off. The readings stay
+                  on your device.
+                </p>
+              </div>
+              <div class="plus-peek">
+                <img
+                  src="images/health.jpg"
+                  alt="Editing Morning walk: filled in from Apple Health, Steps chosen, a goal of 8,000 steps"
+                  width="720"
+                  height="1276"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <article class="plus-tile plus-split plus-wrist span-3 reveal" id="apple-watch" style="--accent: var(--c-green)">
+              <div class="plus-copy">
+                <span class="icon-badge" aria-hidden="true">⌚️</span>
+                <h3>Right on your wrist</h3>
+                <p>
+                  The Apple Watch and Wear OS apps. Glance at today, tap a habit to log it, and
+                  swipe across to see your last two weeks. Your phone can stay in your pocket.
+                </p>
+                <ul class="ticks">
+                  <li>Log habits from Apple Watch or Wear OS</li>
+                  <li>Your theme, sound pack, haptics and confetti on the wrist</li>
+                  <li>Streak milestones and your weekly recap</li>
+                  <li>Stays in step with your phone</li>
+                </ul>
+              </div>
+              <div class="watch-pair">
+                <div class="wear wear-back">
+                  <img
+                    src="images/wear-progress.png"
+                    alt="Daily Ring on Wear OS: the Progress page with the last 14 days"
+                    width="454"
+                    height="454"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="watch watch-front">
+                  <img
+                    src="images/watch-today.png"
+                    alt="Daily Ring on Apple Watch: today's habits, 4 of 5 done"
+                    width="416"
+                    height="496"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <article class="plus-tile plus-widgets reveal" style="--accent: var(--c-green)">
+              <span class="icon-badge" aria-hidden="true">🧩</span>
+              <h3>Bigger widgets</h3>
+              <p>
+                Medium and large Home Screen widgets and a Lock Screen one on iPhone, and the
+                two-column widget on Android.
+              </p>
+              <div class="widget-sizes" aria-hidden="true">
+                <span class="ws ws-s"></span><span class="ws ws-m is-plus"></span><span class="ws ws-l is-plus"></span>
+              </div>
+            </article>
+
             <article class="plus-tile plus-split span-2 reveal" style="--accent: var(--c-purple)">
               <div class="plus-copy">
                 <span class="icon-badge" aria-hidden="true">📅</span>
@@ -403,15 +557,6 @@
                   loading="lazy"
                 />
               </div>
-            </article>
-
-            <article class="plus-tile reveal" style="--accent: var(--c-blue)">
-              <span class="plus-figure" aria-hidden="true">∞</span>
-              <h3>Unlimited habits</h3>
-              <p>
-                The free app holds up to 5. Plus takes the limit away, so you can track everything
-                you care about.
-              </p>
             </article>
 
             <article class="plus-tile plus-split plus-tall reveal" style="--accent: var(--c-teal)">
@@ -467,24 +612,12 @@
               </div>
             </article>
 
-            <article class="plus-tile reveal" style="--accent: var(--c-orange)">
+            <article class="plus-tile span-2 reveal" style="--accent: var(--c-orange)">
               <span class="icon-badge" aria-hidden="true">🏁</span>
               <h3>Longer challenges</h3>
               <p>When 21 days feels easy, go the distance with 30, 66 or 100.</p>
               <div class="day-chips" aria-hidden="true">
                 <span>3</span><span>7</span><span>21</span><span class="is-plus">30</span><span class="is-plus">66</span><span class="is-plus">100</span>
-              </div>
-            </article>
-
-            <article class="plus-tile plus-widgets reveal" style="--accent: var(--c-green)">
-              <span class="icon-badge" aria-hidden="true">🧩</span>
-              <h3>Bigger widgets</h3>
-              <p>
-                Medium and large Home Screen widgets and a Lock Screen one on iPhone, and the
-                two-column widget on Android.
-              </p>
-              <div class="widget-sizes" aria-hidden="true">
-                <span class="ws ws-s"></span><span class="ws ws-m is-plus"></span><span class="ws ws-l is-plus"></span>
               </div>
             </article>
 
@@ -511,41 +644,6 @@
               </div>
             </article>
 
-            <article class="plus-tile plus-split plus-wrist span-3 reveal" id="apple-watch" style="--accent: var(--c-green)">
-              <div class="plus-copy">
-                <span class="icon-badge" aria-hidden="true">⌚️</span>
-                <h3>Right on your wrist</h3>
-                <p>
-                  The Apple Watch and Wear OS apps. Glance at today, tap a habit to log it, and
-                  swipe across to see your last two weeks. Your phone can stay in your pocket.
-                </p>
-                <ul class="ticks">
-                  <li>Log habits from Apple Watch or Wear OS</li>
-                  <li>Your theme, sound pack, haptics and confetti on the wrist</li>
-                  <li>Stays in step with your phone</li>
-                </ul>
-              </div>
-              <div class="watch-pair">
-                <div class="wear wear-back">
-                  <img
-                    src="images/wear-progress.png"
-                    alt="Daily Ring on Wear OS: the Progress page with the last 14 days"
-                    width="454"
-                    height="454"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="watch watch-front">
-                  <img
-                    src="images/watch-today.png"
-                    alt="Daily Ring on Apple Watch: today's habits, 4 of 5 done"
-                    width="416"
-                    height="496"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </article>
           </div>
 
           <div class="plus-promise reveal">
@@ -753,7 +851,8 @@
             <details>
               <summary>What does Daily Ring Plus add?</summary>
               <p>
-                Unlimited habits (the free app keeps up to 5), your whole history (every month and
+                Unlimited habits (the free app keeps up to 5), habits that tick themselves off from
+                Apple Health or Health Connect, your whole history (every month and
                 the year at a glance), 30-, 66- and 100-day challenges, Vacation mode to pause your
                 streaks while you are away, bigger widgets (and a Lock Screen widget on iPhone),
                 themes for the whole app, sound packs, colour palettes for your habits, four more app icons on iPhone and iPad,
@@ -898,6 +997,16 @@
                 Yes, with Daily Ring Plus. It comes with the Android app: once Daily Ring is on your phone, install it on
                 your watch from the Play Store on the watch. It needs Wear OS 3 or later, and
                 anything you log on your wrist reaches your phone the next time they are connected.
+              </p>
+            </details>
+            <details>
+              <summary>Does Daily Ring work with Apple Health or Health Connect?</summary>
+              <p>
+                Yes, with Daily Ring Plus. Edit a habit and tap <strong>Connect</strong> to link it to
+                steps, exercise, mindful minutes, sleep or water, and set a goal. Once Apple Health
+                or Health Connect reaches it, the habit ticks itself off. Daily Ring only reads what a
+                habit is linked to, on your device: readings are never written, sent or stored, and
+                only the check-off syncs. See the <a href="privacy.html">privacy policy</a>.
               </p>
             </details>
             <details>

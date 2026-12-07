@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dailyring.ca/fr/" />
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daily Ring", "operatingSystem": "iOS, iPadOS, watchOS, Android, Wear OS", "applicationCategory": "HealthApplication", "description": "Un suivi d’habitudes simple et gratuit pour iPhone, iPad, Apple Watch, Android et Wear OS. Touchez une habitude pour la cocher, choisissez les jours qui vous conviennent, protégez vos séries avec des boucliers et suivez vos progrès.", "inLanguage": ["en", "fr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://dailyring.ca/fr/", "image": "https://dailyring.ca/images/fr/og.jpg"}
+      {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Daily Ring", "operatingSystem": "iOS, iPadOS, watchOS, Android, Wear OS", "applicationCategory": "HealthApplication", "description": "Un suivi d’habitudes simple et gratuit pour iPhone, iPad, Apple Watch, Android et Wear OS. Touchez une habitude pour la cocher, choisissez les jours qui vous conviennent, protégez vos séries avec des boucliers, fêtez chaque palier et suivez vos progrès dans un bilan chaque semaine.", "inLanguage": ["en", "fr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://dailyring.ca/fr/", "image": "https://dailyring.ca/images/fr/og.jpg"}
     </script>
     <meta property="og:locale" content="fr_FR" />
     <link rel="icon" href="../icon.png" />
@@ -207,6 +207,54 @@
             </div>
           </div>
 
+          <div class="feature reveal" id="milestones" style="--accent: var(--c-orange)">
+            <div class="feature-art">
+              <img
+                class="shot"
+                src="../images/fr/milestone.jpg"
+                alt="Aujourd’hui en mode sombre, avec une carte qui fête 100 jours d’affilée pour Méditer et un bouton Partager"
+                width="720"
+                height="1276"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="icon-badge">🔥</span>
+              <h3>Fêtez chaque palier</h3>
+              <p>
+                Sept jours, trente, cent : quand une série atteint un palier, Daily Ring prend le temps de le fêter. Partagez-la en image, du bronze à l’or, puis légendaire au bout d’un an, à mesure qu’elle grandit.
+              </p>
+              <ul class="ticks">
+                <li>Une carte à 7, 14, 21, 30, 50 et 100 jours, et au-delà</li>
+                <li>Partagez votre série en image, avec un lien vers l’app</li>
+                <li>Bronze à 30 jours, argent à 50, or à 100, légendaire à 365</li>
+                <li>Après une pause, un nouveau départ plutôt qu’une rangée de zéros</li>
+              </ul>
+            </div>
+            <div class="tier-strip" role="group" aria-label="Une série partagée à chaque palier">
+              <figure>
+                <img src="../images/fr/streaks/start.jpg" alt="Une carte de 21 jours d’affilée pour Étirements, dans le rose de l’habitude" width="480" height="600" loading="lazy" />
+                <figcaption><strong>21 jours</strong>La couleur de l’habitude</figcaption>
+              </figure>
+              <figure>
+                <img src="../images/fr/streaks/bronze.jpg" alt="Une carte de 30 jours d’affilée pour Lire 20 pages, à l’anneau de bronze" width="480" height="600" loading="lazy" />
+                <figcaption><strong>30 jours</strong>Bronze</figcaption>
+              </figure>
+              <figure>
+                <img src="../images/fr/streaks/silver.jpg" alt="Une carte de 50 jours d’affilée pour Marche du matin, à l’anneau d’argent" width="480" height="600" loading="lazy" />
+                <figcaption><strong>50 jours</strong>Argent</figcaption>
+              </figure>
+              <figure>
+                <img src="../images/fr/streaks/gold.jpg" alt="Une carte de 100 jours d’affilée pour Méditer, à l’anneau d’or, avec lauriers et rayons" width="480" height="600" loading="lazy" />
+                <figcaption><strong>100 jours</strong>Or</figcaption>
+              </figure>
+              <figure>
+                <img src="../images/fr/streaks/legend.jpg" alt="Une carte de 365 jours d’affilée pour Boire de l’eau, à l’anneau irisé, avec lauriers et étincelles" width="480" height="600" loading="lazy" />
+                <figcaption><strong>365 jours</strong>Légendaire</figcaption>
+              </figure>
+            </div>
+          </div>
+
           <div class="feature reveal" id="schedules" style="--accent: var(--c-green)">
             <div class="feature-art">
               <div
@@ -269,6 +317,32 @@
                 <li>Score de régularité, journées parfaites et séries</li>
                 <li>Un calendrier pour ce mois-ci et le précédent</li>
                 <li>Des défis de 3, 7 et 21 jours pour prendre de l’élan</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature reveal" id="recap" style="--accent: var(--c-green)">
+            <div class="feature-art">
+              <img
+                class="shot"
+                src="../images/fr/recap.jpg"
+                alt="Progrès avec le bilan de la semaine : 94 % de régularité, les sept jours, les jours parfaits, les boucliers gagnés, la meilleure habitude et celle à soigner"
+                width="720"
+                height="1276"
+                loading="lazy"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="icon-badge">🗒️</span>
+              <h3>Votre semaine en un coup d’œil</h3>
+              <p>
+                Chaque dimanche soir, Progrès résume la semaine : votre régularité, vos jours parfaits, ce que vos boucliers ont sauvé, votre meilleure habitude et celle à soigner.
+              </p>
+              <ul class="ticks">
+                <li>Une carte de bilan sur Progrès, chaque semaine</li>
+                <li>Une notification douce le dimanche à 18 h, jamais pendant une pause</li>
+                <li>Votre meilleure habitude, et celle à soigner</li>
+                <li>Sur votre Apple Watch ou montre Wear OS aussi</li>
               </ul>
             </div>
           </div>
@@ -399,6 +473,87 @@
           </div>
 
           <div class="plus-grid">
+
+            <article class="plus-tile reveal" style="--accent: var(--c-blue)">
+              <span class="plus-figure" aria-hidden="true">∞</span>
+              <h3>Habitudes illimitées</h3>
+              <p>
+                La version gratuite en garde jusqu’à 5. Plus lève la limite : suivez tout ce qui
+                compte pour vous.
+              </p>
+            </article>
+
+            <article class="plus-tile plus-split span-2 reveal" id="health" style="--accent: var(--c-pink)">
+              <div class="plus-copy">
+                <span class="icon-badge" aria-hidden="true">❤️</span>
+                <h3>Elle se coche seule</h3>
+                <p>
+                  Reliez une habitude à Santé ou à Santé Connect : pas, exercice, pleine conscience,
+                  sommeil ou eau. Objectif atteint, l’habitude se coche toute seule. Les données
+                  restent sur votre appareil.
+                </p>
+              </div>
+              <div class="plus-peek">
+                <img
+                  src="../images/fr/health.jpg"
+                  alt="Modifier Marche du matin : remplie depuis Santé, Pas choisi, un objectif de 8 000 pas"
+                  width="720"
+                  height="1276"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <article class="plus-tile plus-split plus-wrist span-3 reveal" id="apple-watch" style="--accent: var(--c-green)">
+              <div class="plus-copy">
+                <span class="icon-badge" aria-hidden="true">⌚️</span>
+                <h3>Au creux de votre poignet</h3>
+                <p>
+                  Les apps Apple Watch et Wear OS. Jetez un œil à votre journée, touchez une habitude
+                  pour la noter et balayez pour voir vos deux dernières semaines. Votre téléphone
+                  peut rester dans votre poche.
+                </p>
+                <ul class="ticks">
+                  <li>Notez vos habitudes depuis l’Apple Watch ou Wear OS</li>
+                  <li>Votre thème, votre jeu de sons, les vibrations et les confettis au poignet</li>
+                  <li>Les paliers de série et votre bilan de la semaine</li>
+                  <li>Toujours en phase avec votre téléphone</li>
+                </ul>
+              </div>
+              <div class="watch-pair">
+                <div class="wear wear-back">
+                  <img
+                    src="../images/fr/wear-progress.png"
+                    alt="Daily Ring sur Wear OS : la page Progrès des 14 derniers jours"
+                    width="454"
+                    height="454"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="watch watch-front">
+                  <img
+                    src="../images/fr/watch-today.png"
+                    alt="Daily Ring sur Apple Watch : les habitudes du jour, 4 sur 5 faites"
+                    width="416"
+                    height="496"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <article class="plus-tile plus-widgets reveal" style="--accent: var(--c-green)">
+              <span class="icon-badge" aria-hidden="true">🧩</span>
+              <h3>Des widgets plus grands</h3>
+              <p>
+                Widgets moyen et grand sur l’écran d’accueil et un pour l’écran verrouillé sur
+                iPhone, et le widget sur deux colonnes sur Android.
+              </p>
+              <div class="widget-sizes" aria-hidden="true">
+                <span class="ws ws-s"></span><span class="ws ws-m is-plus"></span><span class="ws ws-l is-plus"></span>
+              </div>
+            </article>
+
             <article class="plus-tile plus-split span-2 reveal" style="--accent: var(--c-purple)">
               <div class="plus-copy">
                 <span class="icon-badge" aria-hidden="true">📅</span>
@@ -418,15 +573,6 @@
                   loading="lazy"
                 />
               </div>
-            </article>
-
-            <article class="plus-tile reveal" style="--accent: var(--c-blue)">
-              <span class="plus-figure" aria-hidden="true">∞</span>
-              <h3>Habitudes illimitées</h3>
-              <p>
-                La version gratuite en garde jusqu’à 5. Plus lève la limite : suivez tout ce qui
-                compte pour vous.
-              </p>
             </article>
 
             <article class="plus-tile plus-split plus-tall reveal" style="--accent: var(--c-teal)">
@@ -482,24 +628,12 @@
               </div>
             </article>
 
-            <article class="plus-tile reveal" style="--accent: var(--c-orange)">
+            <article class="plus-tile span-2 reveal" style="--accent: var(--c-orange)">
               <span class="icon-badge" aria-hidden="true">🏁</span>
               <h3>Des défis plus longs</h3>
               <p>Quand 21 jours ne suffisent plus, visez 30, 66 ou 100.</p>
               <div class="day-chips" aria-hidden="true">
                 <span>3</span><span>7</span><span>21</span><span class="is-plus">30</span><span class="is-plus">66</span><span class="is-plus">100</span>
-              </div>
-            </article>
-
-            <article class="plus-tile plus-widgets reveal" style="--accent: var(--c-green)">
-              <span class="icon-badge" aria-hidden="true">🧩</span>
-              <h3>Des widgets plus grands</h3>
-              <p>
-                Widgets moyen et grand sur l’écran d’accueil et un pour l’écran verrouillé sur
-                iPhone, et le widget sur deux colonnes sur Android.
-              </p>
-              <div class="widget-sizes" aria-hidden="true">
-                <span class="ws ws-s"></span><span class="ws ws-m is-plus"></span><span class="ws ws-l is-plus"></span>
               </div>
             </article>
 
@@ -526,42 +660,6 @@
               </div>
             </article>
 
-            <article class="plus-tile plus-split plus-wrist span-3 reveal" id="apple-watch" style="--accent: var(--c-green)">
-              <div class="plus-copy">
-                <span class="icon-badge" aria-hidden="true">⌚️</span>
-                <h3>Au creux de votre poignet</h3>
-                <p>
-                  Les apps Apple Watch et Wear OS. Jetez un œil à votre journée, touchez une habitude
-                  pour la noter et balayez pour voir vos deux dernières semaines. Votre téléphone
-                  peut rester dans votre poche.
-                </p>
-                <ul class="ticks">
-                  <li>Notez vos habitudes depuis l’Apple Watch ou Wear OS</li>
-                  <li>Votre thème, votre jeu de sons, les vibrations et les confettis au poignet</li>
-                  <li>Toujours en phase avec votre téléphone</li>
-                </ul>
-              </div>
-              <div class="watch-pair">
-                <div class="wear wear-back">
-                  <img
-                    src="../images/fr/wear-progress.png"
-                    alt="Daily Ring sur Wear OS : la page Progrès des 14 derniers jours"
-                    width="454"
-                    height="454"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="watch watch-front">
-                  <img
-                    src="../images/fr/watch-today.png"
-                    alt="Daily Ring sur Apple Watch : les habitudes du jour, 4 sur 5 faites"
-                    width="416"
-                    height="496"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </article>
           </div>
 
           <div class="plus-promise reveal">
@@ -777,7 +875,8 @@
             <details>
               <summary>Qu’apporte Daily Ring Plus ?</summary>
               <p>
-                Des habitudes en illimité (la version gratuite en garde jusqu’à 5), tout votre
+                Des habitudes en illimité (la version gratuite en garde jusqu’à 5), des habitudes qui
+                se cochent seules depuis Santé ou Santé Connect, tout votre
                 historique (chaque mois et l’année d’un coup d’œil), des défis de 30, 66 et 100
                 jours, le mode vacances pour mettre vos séries en pause quand vous partez, des widgets plus grands (et un widget pour l’écran verrouillé sur iPhone), des thèmes pour toute l’app, des jeux de sons, des palettes de couleurs pour vos habitudes, quatre icônes d’app de plus sur iPhone et iPad, et
                 les apps Apple Watch et Wear OS. <a href="#plus">Tout voir</a>. Il s’obtient dans
@@ -932,6 +1031,17 @@
                 téléphone, installez-le sur votre montre depuis le Play Store de la montre. Il faut
                 Wear OS 3 ou ultérieur, et ce que vous notez au poignet arrive sur votre téléphone
                 dès qu’ils sont de nouveau connectés.
+              </p>
+            </details>
+            <details>
+              <summary>Daily Ring fonctionne-t-elle avec Santé ou Santé Connect ?</summary>
+              <p>
+                Oui, avec Daily Ring Plus. Modifiez une habitude et touchez <strong>Connecter</strong>
+                pour la relier aux pas, à l’exercice, à la pleine conscience, au sommeil ou à l’eau,
+                puis fixez un objectif. Dès que Santé ou Santé Connect l’atteint, l’habitude se coche
+                seule. Daily Ring ne lit que ce qu’une habitude utilise, sur votre appareil : les
+                données ne sont jamais écrites, envoyées ni conservées, et seule la coche se
+                synchronise. Voir la <a href="privacy.html">politique de confidentialité</a>.
               </p>
             </details>
             <details>
