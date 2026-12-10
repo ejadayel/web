@@ -707,3 +707,203 @@ function followTopic(form) {
   notice.append(text, close);
   document.body.append(notice);
 })();
+
+// How-to videos: drawn from howto/videos.json, the list the app's Settings reads
+// too, so a new video needs no edit here. Each card is a poster hosted on this
+// site; YouTube's player (youtube-nocookie.com) loads only when one is played.
+(() => {
+  const root = document.querySelector('[data-howto]');
+  if (!root) return;
+  const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+  const text = root.dataset;
+  const filters = root.querySelector('.howto-filters');
+  const groups = root.querySelector('.howto-groups');
+  const dialog = document.querySelector('.howto-player');
+  const frame = dialog.querySelector('.howto-frame');
+  const youtube = dialog.querySelector('.howto-yt');
+  const closeButton = dialog.querySelector('.howto-close');
+  let lastCard = null;
+
+  youtube.textContent = text.youtube;
+  closeButton.textContent = '×';
+  closeButton.setAttribute('aria-label', text.close);
+
+  const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+  function note(message, link) {
+    groups.replaceChildren();
+    const p = document.createElement('p');
+    p.className = 'howto-note';
+    p.textContent = `${message} `;
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link;
+      a.textContent = text.youtube;
+      p.append(a);
+    }
+    groups.append(p);
+  }
+
+  function play(video, card) {
+    lastCard = card;
+    const id = video.youtube[lang];
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+    iframe.title = video.title[lang];
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
+    youtube.href = `https://youtube.com/shorts/${id}`;
+    dialog.setAttribute('aria-label', video.title[lang]);
+    dialog.showModal();
+  }
+
+  // Stops the video by removing its player, and hands focus back to its card.
+  dialog.addEventListener('close', () => {
+    frame.replaceChildren();
+    lastCard?.focus();
+  });
+  closeButton.addEventListener('click', () => dialog.close());
+  // A click on the dimmed backdrop lands on the dialog itself
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  // Posters come only from this site, so the page never loads a picture from
+  // anywhere else; the list's absolute URLs (which the app needs) map back here
+  function posterSrc(url) {
+    if (!url) return null;
+    try {
+      const parsed = new URL(url, 'https://dailyring.ca/');
+      if (parsed.hostname !== 'dailyring.ca') return null;
+      return parsed.pathname.replace(/^\//, root.dataset.base);
+    } catch {
+      return null;
+    }
+  }
+
+  // A video with no poster yet gets a card drawn from its title
+  function drawCover(poster, title) {
+    poster.classList.add('is-drawn');
+    const cover = document.createElement('span');
+    cover.className = 'howto-cover';
+    cover.setAttribute('aria-hidden', 'true');
+    const brand = document.createElement('img');
+    brand.src = `${root.dataset.base}icon.png`;
+    brand.alt = '';
+    const words = document.createElement('span');
+    words.textContent = title;
+    cover.append(brand, words);
+    poster.prepend(cover);
+  }
+
+  function card(video) {
+    const li = document.createElement('li');
+    li.id = video.key;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'howto-card';
+    const length = video.seconds?.[lang];
+    button.setAttribute('aria-label', `${text.play}${video.title[lang]}${length ? `, ${clock(length)}` : ''}`);
+    button.innerHTML = `
+      <span class="howto-poster">
+        <span class="howto-play" aria-hidden="true"></span>
+        <span class="howto-time" aria-hidden="true"></span>
+      </span>
+      <span class="howto-title"></span>`;
+    const poster = button.querySelector('.howto-poster');
+    const src = posterSrc(video.poster?.[lang]);
+    if (src) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 540;
+      img.height = 960;
+      // A poster that fails to load falls back to the drawn card
+      img.addEventListener('error', () => {
+        img.remove();
+        drawCover(poster, video.title[lang]);
+      });
+      img.src = src;
+      poster.prepend(img);
+    } else {
+      drawCover(poster, video.title[lang]);
+    }
+    const time = button.querySelector('.howto-time');
+    if (length) time.textContent = clock(length);
+    else time.remove();
+    button.querySelector('.howto-title').textContent = video.title[lang];
+    // Filmed on an iPhone; marked where the feature is iPhone-only
+    if (video.platforms && !video.platforms.includes('android')) {
+      const tag = document.createElement('span');
+      tag.className = 'howto-tag';
+      tag.textContent = text.iphone;
+      button.querySelector('.howto-poster').append(tag);
+    }
+    button.addEventListener('click', () => play(video, button));
+    li.append(button);
+    return li;
+  }
+
+  function render(data) {
+    const videos = data.videos.filter((v) => v.youtube?.[lang] && v.title?.[lang]);
+    if (!videos.length) return note(text.empty, data.channel);
+    groups.replaceChildren();
+    const sections = [];
+    // A video in a group the list does not name lands in a last "More" group
+    const named = new Set((data.groups || []).map((g) => g.key));
+    const all = [...(data.groups || []), { key: '', title: { [lang]: text.more } }];
+    for (const group of all) {
+      const own = videos.filter((v) => (named.has(v.group) ? v.group : '') === group.key);
+      if (!own.length) continue;
+      const section = document.createElement('section');
+      section.className = 'howto-group';
+      section.dataset.group = group.key;
+      const h2 = document.createElement('h2');
+      h2.textContent = group.title[lang];
+      const count = document.createElement('span');
+      count.className = 'howto-count';
+      count.textContent = own.length;
+      h2.append(count);
+      const ul = document.createElement('ul');
+      ul.className = 'howto-grid';
+      own.forEach((v) => ul.append(card(v)));
+      section.append(h2, ul);
+      groups.append(section);
+      sections.push([group, section]);
+    }
+
+    // Topic chips, only once there is more than one topic to choose between
+    if (sections.length > 1) {
+      const chips = [[null, text.all], ...sections.map(([g]) => [g.key, g.title[lang]])];
+      for (const [key, label] of chips) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'howto-chip';
+        chip.textContent = label;
+        chip.setAttribute('aria-pressed', String(key === null));
+        chip.addEventListener('click', () => {
+          filters.querySelectorAll('.howto-chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+          sections.forEach(([g, s]) => (s.hidden = key !== null && g.key !== key));
+        });
+        filters.append(chip);
+      }
+    }
+
+    // A link to one video (howto.html#reminders) brings its card into view and
+    // marks it; it does not play, since YouTube loads only on a press
+    const linked = videos.find((v) => `#${v.key}` === location.hash);
+    if (linked) {
+      const button = document.getElementById(linked.key).querySelector('button');
+      button.classList.add('is-linked');
+      button.scrollIntoView({ block: 'center' });
+      button.focus({ preventScroll: true });
+    }
+  }
+
+  fetch(text.howto, { cache: 'no-cache' })
+    .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+    .then(render)
+    .catch(() => note(text.failed, 'https://www.youtube.com/channel/UCVl-wkLQrD9lG58v8uCEYYg/shorts'));
+})();

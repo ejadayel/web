@@ -4143,3 +4143,361 @@ footer.site .copy {
     scroll-snap-align: start;
   }
 }
+
+/* ---------- How-to videos (howto.html) ---------- */
+
+.howto {
+  position: relative;
+  z-index: 1;
+  margin-top: -72px;
+  padding-bottom: 96px;
+}
+
+.howto-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.howto-filters:empty {
+  display: none;
+}
+
+.howto-chip {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.howto-chip:hover {
+  transform: translateY(-1px);
+}
+
+.howto-chip[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: transparent;
+}
+
+.howto-group + .howto-group {
+  margin-top: 56px;
+}
+
+.howto-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  margin: 0 0 20px;
+}
+
+.howto-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.howto-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 42vw), 1fr));
+  gap: 28px 20px;
+}
+
+.howto-card {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.howto-card:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.howto-poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s;
+}
+
+.howto-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A soft shade at the foot, so the length reads over any frame */
+.howto-poster::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.howto-play {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.35s;
+}
+
+/* The triangle, nudged right so it looks centred */
+.howto-play::before {
+  content: '';
+  position: absolute;
+  left: 26px;
+  top: 21px;
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.howto-time,
+.howto-tag {
+  position: absolute;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.howto-time {
+  left: 12px;
+  bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.howto-tag {
+  right: 12px;
+  bottom: 12px;
+}
+
+.howto-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0 4px;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .howto-card:hover .howto-poster {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .howto-card:hover .howto-play {
+    transform: scale(1.12);
+    background: var(--c-red);
+    border-color: transparent;
+  }
+}
+
+.howto-card.is-linked .howto-poster {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+
+.howto-skeleton li {
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--surface) 40%, var(--bg-elev) 50%, var(--surface) 60%);
+  background-size: 300% 100%;
+  animation: howto-shimmer 1.4s linear infinite;
+}
+
+@keyframes howto-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.howto-note {
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+  margin: 48px auto 0;
+  max-width: 36em;
+}
+
+/* The player: the Short at its own 9:16, as tall as the window allows */
+.howto-player {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+}
+
+.howto-player::backdrop {
+  background: rgba(5, 7, 12, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.howto-player[open] {
+  animation: howto-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes howto-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+}
+
+.howto-frame {
+  height: min(82vh, 860px);
+  aspect-ratio: 9 / 16;
+  max-width: 92vw;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.howto-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.howto-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.howto-yt {
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.howto-close {
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+}
+
+.howto-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .howto-poster,
+  .howto-play,
+  .howto-chip,
+  .howto-player[open] {
+    transition: none;
+    animation: none;
+  }
+
+  .howto-skeleton li {
+    animation: none;
+  }
+}
+
+/* With no topic chips, the first heading sits on the hero's blue */
+.howto-filters:empty + .howto-groups .howto-group:first-child h2 {
+  color: #fff;
+}
+
+.howto-filters:empty + .howto-groups .howto-group:first-child .howto-count {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* A video with no poster yet: its title on the brand's blue */
+.howto-poster.is-drawn {
+  background:
+    radial-gradient(120% 60% at 80% 0%, rgba(233, 61, 130, 0.45), transparent 60%),
+    linear-gradient(165deg, var(--brand-light), var(--brand) 55%, var(--brand-deep));
+}
+
+.howto-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 18% 14px 0;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.howto-cover img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}

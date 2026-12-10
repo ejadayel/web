@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "updated": "2026-12-10",
+  "channel": "https://www.youtube.com/channel/UCVl-wkLQrD9lG58v8uCEYYg/shorts",
+  "groups": [
+    {
+      "key": "basics",
+      "title": {
+        "en": "The basics",
+        "fr": "Les bases"
+      }
+    },
+    {
+      "key": "routine",
+      "title": {
+        "en": "Your routine",
+        "fr": "Votre routine"
+      }
+    },
+    {
+      "key": "progress",
+      "title": {
+        "en": "Streaks and progress",
+        "fr": "Séries et progrès"
+      }
+    },
+    {
+      "key": "yours",
+      "title": {
+        "en": "Make it yours",
+        "fr": "À votre image"
+      }
+    },
+    {
+      "key": "devices",
+      "title": {
+        "en": "Beyond the app",
+        "fr": "Au-delà de l’app"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "key": "add-habit",
+      "group": "basics",
+      "title": {
+        "en": "Add a habit",
+        "fr": "Ajouter une habitude"
+      },
+      "youtube": {
+        "en": "f6HyOdmABKA",
+        "fr": "e_B16T9SmIk"
+      },
+      "seconds": {
+        "en": 30,
+        "fr": 34
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/add-habit.en.jpg",
+        "fr": "https://dailyring.ca/images/howto/add-habit.fr.jpg"
+      }
+    },
+    {
+      "key": "count-habit",
+      "group": "basics",
+      "title": {
+        "en": "Count a habit several times a day",
+        "fr": "Compter une habitude plusieurs fois par jour"
+      },
+      "youtube": {
+        "en": "BPZA1GNRYWs",
+        "fr": "6AKpmTLoe2s"
+      },
+      "seconds": {
+        "en": 49,
+        "fr": 56
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/count-habit.en.jpg",
+        "fr": "https://dailyring.ca/images/howto/count-habit.fr.jpg"
+      }
+    },
+    {
+      "key": "undo",
+      "group": "basics",
+      "title": {
+        "en": "Undo a check-off"
+      },
+      "youtube": {
+        "en": "NDWFpfSjmD4"
+      },
+      "seconds": {
+        "en": 20
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/undo.en.jpg"
+      }
+    },
+    {
+      "key": "edit-delete",
+      "group": "basics",
+      "title": {
+        "en": "Edit or delete a habit"
+      },
+      "youtube": {
+        "en": "S9NbHxnNBUM"
+      },
+      "seconds": {
+        "en": 43
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/edit-delete.en.jpg"
+      }
+    },
+    {
+      "key": "reorder",
+      "group": "basics",
+      "title": {
+        "en": "Reorder your habits"
+      },
+      "youtube": {
+        "en": "3xBzAbOKxx8"
+      },
+      "seconds": {
+        "en": 30
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/reorder.en.jpg"
+      }
+    },
+    {
+      "key": "schedule",
+      "group": "routine",
+      "title": {
+        "en": "Choose the days a habit is due"
+      },
+      "youtube": {
+        "en": "u5dIXwZMz1g"
+      },
+      "seconds": {
+        "en": 38
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/schedule.en.jpg"
+      }
+    },
+    {
+      "key": "reminders",
+      "group": "routine",
+      "title": {
+        "en": "Set a reminder"
+      },
+      "youtube": {
+        "en": "Ue_XjSvxv0o"
+      },
+      "seconds": {
+        "en": 38
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/reminders.en.jpg"
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ]
+    },
+    {
+      "key": "streaks",
+      "group": "progress",
+      "title": {
+        "en": "Streaks and shields"
+      },
+      "youtube": {
+        "en": "f_QBcHadVjw"
+      },
+      "seconds": {
+        "en": 23
+      },
+      "poster": {
+        "en": "https://dailyring.ca/images/howto/streaks.en.jpg"
+      }
+    }
+  ]
+}

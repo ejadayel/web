@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How-to videos · Daily Ring</title>
+    <meta
+      name="description"
+      content="Short videos that show how to use Daily Ring, the free habit tracker: add a habit, set reminders, keep your streaks and more, each in under a minute."
+    />
+    <meta name="theme-color" content="#2f7fe8" />
+    <script>
+      // Before first paint, so a pinned theme never flashes the other one. site.js draws the switch.
+      document.documentElement.classList.add('theme-js');
+      try {
+        var theme = localStorage.getItem('daily-ring-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+    <meta property="og:title" content="How-to videos · Daily Ring" />
+    <meta property="og:description" content="Learn Daily Ring in under a minute a feature." />
+    <meta property="og:image" content="https://dailyring.ca/images/og.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dailyring.ca/howto.html" />
+    <link rel="canonical" href="https://dailyring.ca/howto.html" />
+    <link rel="icon" href="icon.png" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="alternate" hreflang="en" href="https://dailyring.ca/howto.html" />
+    <link rel="alternate" hreflang="fr" href="https://dailyring.ca/fr/howto.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dailyring.ca/howto.html" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site">
+      <div class="container">
+        <a class="brand" href="index.html"><img src="icon.png" alt="" /><span class="brand-name">Daily Ring</span></a>
+        <nav aria-label="Main">
+          <a class="nav-hide-sm" href="index.html#features">Features</a>
+          <a class="nav-hide-sm" href="howto.html" aria-current="page">How-to</a>
+          <a class="nav-hide-sm" href="index.html#faq">Help</a>
+          <a class="nav-hide-xs" href="privacy.html">Privacy</a>
+          <a class="nav-cta" href="index.html#download">Get the app</a>
+          <button class="theme-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme"></button>
+          <a class="lang" href="fr/howto.html" hreflang="fr" lang="fr" title="Français">FR</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero howto-hero">
+        <div class="container">
+          <span class="pill meta">How-to videos · under a minute each</span>
+          <h1>See how it’s done</h1>
+          <p class="lede">
+            Short videos that walk through Daily Ring one feature at a time. Pick one and it plays
+            right here.
+          </p>
+        </div>
+      </section>
+
+      <!-- Drawn by site.js from howto/videos.json, the same list the app's Settings reads. -->
+      <div
+        class="howto"
+        data-howto="howto/videos.json"
+        data-base=""
+        data-more="More"
+        data-all="All"
+        data-play="Play: "
+        data-iphone="iPhone"
+        data-youtube="Watch on YouTube"
+        data-close="Close"
+        data-failed="The videos could not load just now."
+        data-empty="New videos are on the way."
+      >
+        <div class="container">
+          <div class="howto-filters" role="group" aria-label="Topics"></div>
+          <div class="howto-groups" aria-live="polite">
+            <ul class="howto-grid howto-skeleton" aria-hidden="true">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+          </div>
+          <noscript>
+            <p class="howto-note">
+              The videos need JavaScript to play here.
+              <a href="https://www.youtube.com/channel/UCVl-wkLQrD9lG58v8uCEYYg/shorts">Watch them on YouTube</a>.
+            </p>
+          </noscript>
+          <p class="howto-note">
+            Videos play from YouTube, which loads only when you press play.
+            <a href="privacy.html#videos">More in our privacy policy</a>.
+          </p>
+        </div>
+      </div>
+
+      <dialog class="howto-player" aria-label="Video">
+        <div class="howto-frame"></div>
+        <div class="howto-player-bar">
+          <a class="howto-yt" target="_blank" rel="noopener"></a>
+          <button class="howto-close" type="button"></button>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="site">
+      <div class="container">
+        <a class="brand" href="index.html"><img src="icon.png" alt="" />Daily Ring</a>
+        <nav aria-label="Footer">
+          <a href="index.html#features">Features</a>
+          <a href="howto.html">How-to videos</a>
+          <a href="index.html#faq">Help</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of sale</a>
+          <a href="delete-account.html">Delete your account</a>
+          <a href="fr/howto.html" hreflang="fr" lang="fr">Français</a>
+        </nav>
+        <p class="copy">Made by an independent developer. Free, with no ads.</p>
+      </div>
+    </footer>
+  </body>
+</html>
