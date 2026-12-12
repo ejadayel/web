@@ -834,11 +834,12 @@ function followTopic(form) {
     if (length) time.textContent = clock(length);
     else time.remove();
     button.querySelector('.howto-title').textContent = video.title[lang];
-    // Filmed on an iPhone; marked where the feature is iPhone-only
-    if (video.platforms && !video.platforms.includes('android')) {
+    // Marked where the feature is on one platform only: iPhone or Android
+    const only = video.platforms?.length === 1 ? video.platforms[0] : null;
+    if (only === 'ios' || only === 'android') {
       const tag = document.createElement('span');
       tag.className = 'howto-tag';
-      tag.textContent = text.iphone;
+      tag.textContent = only === 'ios' ? text.iphone : text.android;
       button.querySelector('.howto-poster').append(tag);
     }
     button.addEventListener('click', () => play(video, button));
