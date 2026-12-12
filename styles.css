@@ -663,12 +663,12 @@ header.site nav .theme-toggle[aria-expanded='true'] {
   align-self: end;
 }
 
+/* The phone and its frame on a transparent ground (hero-phone.webp), so the
+   shadow follows the frame */
 .hero-art .phone {
   position: absolute;
   width: 300px;
-  border-radius: 34px;
-  box-shadow: 0 40px 80px -24px rgba(5, 20, 60, 0.6);
-  overflow: hidden;
+  filter: drop-shadow(0 28px 36px rgba(5, 20, 60, 0.55));
 }
 
 .hero-art .phone-front {
@@ -1717,18 +1717,14 @@ section.block {
   object-position: top;
 }
 
-/* The tall tile's peek can outgrow the screenshot, so it is drawn a little
-   larger than the tile and the phone's lower edge always runs off the bottom. */
+/* The tall tile's peek shows the whole phone, frame and all, like the other
+   tiles; it stops at the picture's foot, where the phone runs off the slide. */
 .plus-tall .plus-peek {
   position: relative;
+  max-height: 532px;
 }
 
 .plus-tall .plus-peek img {
-  position: absolute;
-  top: 0;
-  left: -12%;
-  width: 124%;
-  max-width: none;
   height: auto;
 }
 
