@@ -17,8 +17,8 @@ const SUPABASE_KEY = 'sb_publishable_vAQ6cdTuxk6fakum5fxgjQ_irWdT8iF';
 // - The App Store is live, so its official badge and link sit in the HTML
 //   (`.store-art`) instead; do the same for Google Play once it is live.
 const STORE_LINKS = {
-  en: { googlePlay: '' },
-  fr: { googlePlay: '' },
+  en: { googlePlay: 'https://play.google.com/store/apps/details?id=com.ejadayel.habittracker' },
+  fr: { googlePlay: 'https://play.google.com/store/apps/details?id=com.ejadayel.habittracker&hl=fr' },
 };
 
 // Real reviews only: App Store and Google Play reviews, or beta testers who
