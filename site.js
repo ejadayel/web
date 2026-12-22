@@ -11,16 +11,6 @@ const CONTACT_ENDPOINT = 'https://csapfwigvxyasodfiejy.supabase.co/functions/v1/
 // design: it ships in the app and identifies the project; RLS guards the data.
 const SUPABASE_KEY = 'sb_publishable_vAQ6cdTuxk6fakum5fxgjQ_irWdT8iF';
 
-// Store links for the "coming soon" badges, per page language.
-// - An empty string keeps that store's badge as "coming soon" text.
-// - A URL turns it into a download link on every page in that language.
-// - The App Store is live, so its official badge and link sit in the HTML
-//   (`.store-art`) instead; do the same for Google Play once it is live.
-const STORE_LINKS = {
-  en: { googlePlay: 'https://play.google.com/store/apps/details?id=com.ejadayel.habittracker' },
-  fr: { googlePlay: 'https://play.google.com/store/apps/details?id=com.ejadayel.habittracker&hl=fr' },
-};
-
 // Real reviews only: App Store and Google Play reviews, or beta testers who
 // agreed to be quoted. Each page shows its own language's list, and the reviews
 // section stays hidden while that list is empty. An entry looks like
@@ -73,16 +63,6 @@ const svg = (paths, className) =>
   }
   section.hidden = false;
 })();
-
-// Store badges: link the ones whose listing is live.
-document.querySelectorAll('.store-badge[data-store]').forEach((badge) => {
-  const lang = document.documentElement.lang.startsWith('fr') ? 'fr' : 'en';
-  const url = STORE_LINKS[lang][badge.dataset.store];
-  if (!url) return;
-  badge.href = url;
-  badge.classList.remove('is-soon');
-  badge.querySelector('small').textContent = badge.dataset.live;
-});
 
 // Theme switch: Automatic follows the system, Light and Dark pin it, as in the
 // app's Settings. The choice is remembered in this browser only (the inline

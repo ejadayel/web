@@ -480,14 +480,10 @@ header.site nav .theme-toggle[aria-expanded='true'] {
   margin-bottom: 12px;
 }
 
-/* Store badges.
-   - A live store gets its official artwork, unmodified (`.store-art`), at the
-     height of the "coming soon" badges beside it.
-   - A store not live yet is an <a> with no href until site.js has a URL for
-     it, so it is plain text: not focusable, not a dead link. It uses a neutral
-     glyph, since only the official artwork may carry the store's logo.
-   - Apple asks for clear space of a quarter of the badge's height around it,
-     hence the 16px gap. */
+/* Store badges: each store's official artwork, unmodified, at one height.
+   The lift and shadow live on the link, so the artwork itself never changes.
+   Apple asks for clear space of a quarter of the badge's height around it,
+   hence the 16px gap. */
 
 .store-row {
   display: flex;
@@ -499,6 +495,10 @@ header.site nav .theme-toggle[aria-expanded='true'] {
 .store-art {
   display: inline-flex;
   border-radius: 10px;
+  box-shadow: 0 14px 30px -14px rgba(5, 12, 30, 0.75);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .store-art img {
@@ -507,57 +507,25 @@ header.site nav .theme-toggle[aria-expanded='true'] {
   width: auto;
 }
 
-.store-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 196px;
-  padding: 11px 22px 11px 16px;
-  border-radius: 16px;
-  background: #0b0d12;
-  color: #fff;
-  text-decoration: none;
-  box-shadow:
-    0 14px 30px -14px rgba(5, 12, 30, 0.75),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+/* Only where there is a real pointer, so a tap never leaves a badge lifted. */
+@media (hover: hover) {
+  .store-art:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px -14px rgba(5, 12, 30, 0.85);
+  }
 }
 
-.store-badge svg {
-  flex: none;
-  width: 28px;
-  height: 28px;
+.store-art:active {
+  transform: scale(0.98);
 }
 
-.store-badge span {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.store-badge small {
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.store-badge[href]:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 20px 36px -14px rgba(5, 12, 30, 0.85),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.26);
-}
-
-.store-badge.is-soon {
-  cursor: default;
+@media (prefers-reduced-motion: reduce) {
+  .store-art,
+  .store-art:hover,
+  .store-art:active {
+    transform: none;
+    transition: none;
+  }
 }
 
 .hero .store-row {
